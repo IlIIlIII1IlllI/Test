@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PBN Generator (Python Port)</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 16px; }
+    .row { display: flex; gap: 16px; align-items: flex-start; }
+    textarea { width: 560px; height: 320px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    #preview { border: 1px solid #ccc; width: 56vw; height: 75vh; overflow: auto; background: #fafafa; }
+    .controls { width: 600px; }
+    label { display:block; margin-top: 10px; font-weight: 600; }
+    button { margin-top: 12px; padding: 10px 14px; }
+    select, input[type=file] { width: 100%; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    img { max-width: 100%; border: 1px solid #ddd; background: white; }
+    .meta { font-size: 12px; color: #333; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Paint-by-Numbers (Python Port) – Local Web</h1>
+
+  <div class="row">
+    <div class="controls">
+      <label>Bild</label>
+      <input id="file" type="file" accept="image/*" />
+
+      <label>Output Profil (Border/Farbe/Zahlen)</label>
+      <select id="profile">
+        <option value="full">full (Farbe + Border + Zahlen)</option>
+        <option value="bordersLabels">bordersLabels (Border + Zahlen)</option>
+        <option value="bordersOnly">bordersOnly (nur Border)</option>
+        <option value="colorsOnly">colorsOnly (nur Farbe)</option>
+      </select>
+
+      <label>Settings JSON</label>
+      <textarea id="settings"></textarea>
+
+      <button id="run">Process → SVG</button>
+      <a id="download" href="#" download="output.svg">Download SVG</a>
+
+      <div class="meta" id="meta"></div>
+
+      <h3>Zwischenstufen</h3>
+      <div class="grid">
+        <div><strong>Resized</strong><br><img id="prev_resized"></div>
+        <div><strong>Quantized</strong><br><img id="prev_quantized"></div>
+        <div><strong>Facets</strong><br><img id="prev_facets"></div>
+        <div><strong>Facets (reduced)</strong><br><img id="prev_facets_reduced"></div>
+        <div style="grid-column: 1 / span 2;"><strong>Borders</strong><br><img id="prev_borders"></div>
+      </div>
+    </div>
+
+    <div>
+      <h3>SVG Vorschau</h3>
+      <div id="preview"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
